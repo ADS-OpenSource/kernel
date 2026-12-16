@@ -1,0 +1,13 @@
+config COMMON_CLK_NVT
+	tristate "Clock driver for Novatek"
+	depends on COMMON_CLK && OF
+	depends on PLAT_NOVATEK
+
+config COMMON_CLK_NVT_EP
+	tristate "PCI EP Clock driver for Novatek"
+	depends on COMMON_CLK && OF
+	depends on PLAT_NOVATEK
+
+config COMMON_CLK_NA51055
+        bool "Clock driver for Novatek NA51055"
+        depends on NVT_IVOT_PLAT_NA51055

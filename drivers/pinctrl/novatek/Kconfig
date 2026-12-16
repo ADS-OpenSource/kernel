@@ -1,0 +1,15 @@
+config PINCTRL_NA51102
+	bool "Novatek NA51102 pin control"
+	depends on OF && NVT_IVOT_PLAT_NA51102
+
+config PINCTRL_NS02201
+	bool "Novatek NS02201 pin control"
+	depends on OF && NVT_IVOT_PLAT_NS02201
+
+config PINCTRL_NA51055
+	bool "Novatek NA51055 pin control"
+	depends on OF && NVT_IVOT_PLAT_NA51055
+
+config PINCTRL_NS02302
+	bool "Novatek NS02302 pin control"
+	depends on OF && NVT_IVOT_PLAT_NS02302
