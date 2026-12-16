@@ -1,0 +1,35 @@
+ifeq ($(CONFIG_ARCH_NVT_IVOT_V7),y)
+nvt-platform-$(CONFIG_NVT_IVOT_PLAT_NA51103)		:= plat-na51103_a32
+nvt-platform-$(CONFIG_NVT_IVOT_PLAT_NA51090)		:= plat-na51090_a32
+nvt-platform-$(CONFIG_NVT_IVOT_PLAT_NA51055)		:= plat-na51055_a32
+nvt-platform-$(CONFIG_NVT_IVOT_PLAT_NA51000)		:= plat-na51000_a32
+else ifeq ($(CONFIG_ARCH_NVT_IVOT_V8),y)
+nvt-platform-$(CONFIG_NVT_IVOT_PLAT_NA51000)		:= plat-na51000_a64
+nvt-platform-$(CONFIG_NVT_IVOT_PLAT_NA51090)		:= plat-na51090_a64
+nvt-platform-$(CONFIG_NVT_IVOT_PLAT_NA51102)		:= plat-na51102_a64
+nvt-platform-$(CONFIG_NVT_IVOT_PLAT_NA51103)		:= plat-na51103_a64
+endif
+
+PLATFORM_DIR   := $(nvt-platform-y)
+
+define create-platform-symlink
+  MYKERNEL_PATH=$(shell cd $(srctree); pwd);											\
+  yes | rm -f $$MYKERNEL_PATH/drivers/soc/nvt/plat-novatek/include/plat;								\
+  ln -fsn $$MYKERNEL_PATH/drivers/soc/nvt/plat-novatek/include/$(PLATFORM_DIR) $$MYKERNEL_PATH/drivers/soc/nvt/plat-novatek/include/plat;	\
+  yes | rm -f $$MYKERNEL_PATH/drivers/soc/nvt/plat-novatek/plat;									\
+  ln -fsn $$MYKERNEL_PATH/drivers/soc/nvt/plat-novatek/$(PLATFORM_DIR) $$MYKERNEL_PATH/drivers/soc/nvt/plat-novatek/plat;			\
+  if [ -d $(NVT_VOS_DIR) ]; then 												\
+	yes | rm -f $$MYKERNEL_PATH/drivers/soc/nvt/nvt_hdal/vos;								\
+	ln -fsn $(NVT_VOS_DIR) $$MYKERNEL_PATH/drivers/soc/nvt/nvt_hdal/vos;							\
+  fi;																\
+  if [ -d $(NVT_HDAL_DIR) ]; then 												\
+	yes | rm -f $$MYKERNEL_PATH/drivers/soc/nvt/nvt_hdal/hdal;								\
+	ln -fsn $(NVT_HDAL_DIR) $$MYKERNEL_PATH/drivers/soc/nvt/nvt_hdal/hdal;							\
+  fi;
+endef
+
+drivers/soc/nvt/plat-novatek/include/plat: FORCE
+	$(Q) $(create-platform-symlink)
+
+
+prepare: drivers/soc/nvt/plat-novatek/include/plat
