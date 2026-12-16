@@ -1,0 +1,53 @@
+#
+# NVT BASIC SoC drivers
+#
+menu "NovaTek SoC Basic drivers"
+	depends on ARCH_NVT_IVOT_V7 || ARCH_NVT_IVOT_V8
+
+config NVT_INFO
+	bool "NVT IVOT info for time measurement/memory hotplug...etc functions."
+	default y
+	help
+	  Support NVT multi-functions such as boot time measurement/memory hotplug...etc.
+	  We provide a tool can be used to measure booting time.
+	  e.g.
+		$ cat /proc/nvt_info/bootts
+		$ cat /proc/nvt_info/memperf
+
+config NVT_PCIE_LIB
+	tristate "Novatek PCIe Library"
+	default y
+	depends on NVT_IVOT_PLAT_NA51090 || NVT_IVOT_PLAT_NA51103
+	help
+	  Novatek PCIe Library.
+
+config NVT_PCIE_CASCADE_DRV
+	bool "Novatek PCIe cascade"
+	default y
+	depends on NVT_PCIE_LIB && NVT_IVOT_PLAT_NA51090 && !PCI && !NVT_EDMA
+	help
+	  Novatek PCIe cascade.
+
+config NVT_PCIE_COMM_DRV_EP
+	tristate "Novatek PCIe Common ep driver"
+	default n
+	depends on NVT_IVOT_PLAT_NA51090 && (PCI || NVT_NT98336_PCI_EP_EVB)
+	help
+	  Novatek common PCIe controller driver for EP role.
+	  It's used to provide PCIe edma and other functions in EP role of the pcie common framework.
+
+config NVT_TIMER_NA51090
+	bool "Novatek Timer for NA51090"
+	default n
+	depends on NVT_IVOT_PLAT_NA51090
+	help
+	  Novatek Timer for NA51090.
+
+config NVT_TIMER
+	bool "Novatek hardware timer, it only supports 64-bit hardware timer engine"
+	default n
+	depends on NVT_IVOT_PLAT_NA51103 || NVT_IVOT_PLAT_NA51102
+	help
+	  Novatek Timer.
+
+endmenu

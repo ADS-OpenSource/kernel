@@ -1,0 +1,43 @@
+#
+# Synopsys network device configuration
+#
+
+config NOVATEK_DWC_ETH_QOS_NA51102
+	tristate "Novatek DWC Ethernet QOS support"
+	depends on NVT_IVOT_PLAT_NA51102 && NET_VENDOR_NOVATEK
+        select PHYLIB
+        select CRC32
+        select MII
+        select INET_LRO
+        depends on HAS_DMA
+        ---help---
+          This driver supports the DWC Ethernet QoS
+
+config TX_DESC
+	int
+	prompt "Tx Descriptor Number (minimum: 64)"
+	default 256
+	range 64 1024
+	depends on NOVATEK_DWC_ETH_QOS_NA51102
+	
+config RX_DESC
+	int
+	prompt "Rx Descriptor Number (minimum: 64)"
+	default 256
+	range 64 1024
+	depends on NOVATEK_DWC_ETH_QOS_NA51102
+
+config MULTI_QUEUE
+	bool "Novatek DWC Ethernet multi queue support"
+        default n
+        depends on NOVATEK_DWC_ETH_QOS_NA51102
+
+config TIMESTAMP
+	bool "Novatek DWC Ethernet Timestamp&ptp support"
+	default n
+	depends on NOVATEK_DWC_ETH_QOS_NA51102
+
+config MULTI_IRQ
+        bool "Novatek DWC Ethernet Multi IRQ support"
+        default n
+        depends on NOVATEK_DWC_ETH_QOS_NA51102 && MULTI_QUEUE
