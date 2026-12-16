@@ -1,0 +1,12 @@
+#
+# Phy drivers for Broadcom platforms
+#
+config PHY_NOVATEK_PCIE_V1
+	bool "Novatek PCIe PHY (V1) driver"
+	depends on OF && NVT_IVOT_PLAT_NA51090 && PCI
+        depends on ARCH_NVT_IVOT_V8 || COMPILE_TEST
+	select GENERIC_PHY
+	default y
+	help
+	  Enable this to support the Novatek PCIe PHY.
+
